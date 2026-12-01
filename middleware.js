@@ -8,19 +8,14 @@ export default function middleware(request) {
 
   if (auth && auth.startsWith('Basic ')) {
     try {
-      const encoded = auth.substring(6);
-      const decoded = atob(encoded);
-
+      const decoded = atob(auth.slice(6));
       const separator = decoded.indexOf(':');
 
       if (separator !== -1) {
-        const user = decoded.substring(0, separator);
-        const password = decoded.substring(separator + 1);
+        const user = decoded.slice(0, separator);
+        const password = decoded.slice(separator + 1);
 
-        if (
-          user === 'admin' &&
-          password === process.env.BASIC_AUTH_PASSWORD
-        ) {
+        if (user === 'admin' && password === 'Levy084611#') {
           return new Response(null, {
             headers: {
               'x-middleware-next': '1',
